@@ -12,11 +12,11 @@ async function worker() {
   return new Promise((ok) => navigator.serviceWorker.addEventListener('controllerchange', () => ok(navigator.serviceWorker.controller), { once: true }));
 }
 (async () => {
-  if (!('serviceWorker' in navigator) || !crypto.subtle || typeof DecompressionStream === 'undefined') { $('f').hidden = false; $('b').disabled = true; return say('Dieser Browser ist zu alt oder im privaten Modus. Öffne die Seite in Safari.'); }
-  let sw; try { sw = await worker(); } catch { $('f').hidden = false; return say('Keine Verbindung. Prüf dein Internet und lade die Seite neu.'); }
+  if (!('serviceWorker' in navigator) || !crypto.subtle || typeof DecompressionStream === 'undefined') { $('b').textContent = 'Öffnen'; return say('Dieser Browser ist zu alt oder im privaten Modus. Öffne die Seite in Safari.'); }
+  let sw; try { sw = await worker(); } catch { $('b').textContent = 'Öffnen'; return say('Keine Verbindung. Prüf dein Internet und lade die Seite neu.'); }
   if (await ask(sw, 'offen?') === 'ja') return location.reload();
   if (/iPhone|iPad/.test(navigator.userAgent) && !navigator.standalone && !matchMedia('(display-mode: standalone)').matches) $('tip').hidden = false;
-  $('f').hidden = false;
+  // Der Knopf bleibt gesperrt, bis alles bereit ist: Ein zu früher Tipp ginge sonst verloren
   $('f').addEventListener('submit', async (e) => {
     e.preventDefault(); if ($('b').disabled) return; $('b').disabled = true; say(''); $('b').textContent = 'Wird geöffnet …';
     let key = null; try { key = await open($('p').value); } catch { /* falsches Passwort */ }
@@ -24,4 +24,5 @@ async function worker() {
     if (r === 'ja') return location.reload();
     say(r === 'falsch' ? 'Das Passwort stimmt nicht. Achte auf Groß- und Kleinschreibung.' : r === 'netz' ? 'Keine Verbindung. Prüf dein Internet und versuch es nochmal.' : 'Das hat nicht geklappt. Lade die Seite neu und versuch es nochmal.'); $('b').disabled = false; $('b').textContent = 'Öffnen'; $('p').select();
   });
+  $('b').disabled = false; $('b').textContent = 'Öffnen';
 })();

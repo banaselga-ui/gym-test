@@ -23,9 +23,9 @@ input { width: 100%; height: 56px; border: 0; border-radius: 16px; background: #
 </style>
 </head>
 <body>
-<form id="f" hidden><img src="icons/icon-192.png" alt="" width="96" height="96"><h1>Nur mit Passwort</h1><p>Diese App ist privat. Du brauchst das Passwort nur einmal.</p>
+<form id="f"><img src="icons/icon-192.png" alt="" width="96" height="96"><h1>Nur mit Passwort</h1><p>Diese App ist privat. Du brauchst das Passwort nur einmal.</p>
 <p id="tip" hidden><b>Zuerst installieren:</b> Tippe auf Teilen und dann auf „Zum Home-Bildschirm“. Gib das Passwort danach in der App ein.</p>
-<label>Passwort<input id="p" type="password" autocomplete="current-password" autocapitalize="none" autocorrect="off" spellcheck="false" required></label><button id="b">Öffnen</button><p id="msg" role="status" aria-live="polite"></p></form>
+<label>Passwort<input id="p" type="password" autocomplete="current-password" autocapitalize="none" autocorrect="off" spellcheck="false" required></label><button id="b" disabled>Wird geladen …</button><p id="msg" role="status" aria-live="polite"></p></form>
 <noscript>Diese Seite braucht JavaScript.</noscript>
 <script src="tor.js"></script>
 </body>
