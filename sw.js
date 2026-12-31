@@ -1,6 +1,6 @@
 // Holt das verschlüsselte Paket, packt es mit dem Schlüssel dieses Geräts aus und liefert die App danach offline aus.
 // Trainingsdaten liegen in IndexedDB „gym“ und werden hier nie angefasst.
-const VERSION = '2.9.0', PAKET = 'paket-d9ed5c7d93e4.bin', PREFIX = 'gym-app-', CACHE = PREFIX + VERSION + '-' + PAKET.slice(6, 18), BOX = 'gym-tor-' + PAKET, GATE = ['./', 'tor.js', 'manifest.webmanifest', 'icons/icon-180.png', 'icons/icon-192.png', 'icons/icon-512.png'];
+const VERSION = '2.10.0', PAKET = 'paket-b6bafed9ee5e.bin', PREFIX = 'gym-app-', CACHE = PREFIX + VERSION + '-' + PAKET.slice(6, 18), BOX = 'gym-tor-' + PAKET, GATE = ['./', 'tor.js', 'manifest.webmanifest', 'icons/icon-180.png', 'icons/icon-192.png', 'icons/icon-512.png'];
 const TYPE = { html: 'text/html; charset=utf-8', js: 'text/javascript; charset=utf-8', css: 'text/css; charset=utf-8', webmanifest: 'application/manifest+json', png: 'image/png', webp: 'image/webp', woff2: 'font/woff2', txt: 'text/plain; charset=utf-8' };
 
 const db = () => new Promise((ok, no) => { const r = indexedDB.open('gym-tor', 1); r.onupgradeneeded = () => r.result.createObjectStore('k'); r.onsuccess = () => ok(r.result); r.onerror = () => no(r.error); });
